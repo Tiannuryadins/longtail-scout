@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longtail Scout — due-diligence memos for Solana tokens</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; color: #1a1a1a; line-height: 1.6; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 32px; border-bottom: 1px solid #ddd; padding-bottom: 6px; }
+  .tagline { color: #555; margin-top: 0; }
+  .pill { display: inline-block; background: #eef4ff; border: 1px solid #c8dbff; border-radius: 999px; padding: 2px 10px; font-size: 13px; margin-right: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; }
+  th { background: #f6f6f6; }
+  code { background: #f4f4f4; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+  pre { background: #f4f4f4; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 14px; }
+  .source { color: #666; font-size: 13px; }
+  .note { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 8px; padding: 12px 16px; }
+  footer { margin-top: 40px; color: #666; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Longtail Scout</h1>
+<p class="tagline">A due-diligence agent for long-tail Solana tokens. Give it a token, and it writes a short research memo where <strong>every number names its source</strong> — plus a risk score computed from transparent, published rules.</p>
+<p><span class="pill">CoinGecko API</span><span class="pill">Solana</span><span class="pill">Python, zero dependencies</span></p>
+
+<h2>Live demo memo — Solana (SOL)</h2>
+<p class="note">Cached live memo, fetched from the CoinGecko API on <strong>2026-12-06 02:09 UTC</strong>. Run the agent yourself with your own key for fresh data — the key is never baked into this page or the repo.</p>
+<ul>
+  <li><strong>Price:</strong> $59 <span class="source">— coingecko: GET /coins/solana market_data</span></li>
+  <li><strong>Market cap:</strong> $35,028,686,167 <span class="source">— coingecko: GET /coins/solana market_data</span></li>
+  <li><strong>Fully diluted valuation:</strong> $37,728,761,845 <span class="source">— coingecko: GET /coins/solana market_data</span></li>
+  <li><strong>24h volume:</strong> $7,301,470,419 <span class="source">— coingecko: GET /coins/solana market_data</span></li>
+  <li><strong>Price change 24h / 7d / 30d:</strong> +6.4% / −16.2% / −34.4% <span class="source">— coingecko: GET /coins/solana market_data</span></li>
+  <li><strong>Pool liquidity (Solana DEX), holders, top-10 share, token age:</strong> unavailable <span class="source">— the agent never estimates; missing data is reported as unavailable and scored as uncertainty</span></li>
+  <li><strong>Security flags:</strong> none reported</li>
+</ul>
+
+<h3>Risk score: 30 / 100 — moderate risk</h3>
+<table>
+  <tr><th>Factor</th><th>Observed</th><th>Points</th></tr>
+  <tr><td>Liquidity depth</td><td>unavailable (scored as uncertainty)</td><td>12/20</td></tr>
+  <tr><td>Top-10 holder concentration</td><td>unavailable (scored as uncertainty)</td><td>12/20</td></tr>
+  <tr><td>24h volume / market cap</td><td>0.21x market cap in 24h</td><td>0/15</td></tr>
+  <tr><td>FDV overhang</td><td>FDV is 1.08x market cap</td><td>0/15</td></tr>
+  <tr><td>Token age</td><td>unavailable (scored as uncertainty)</td><td>6/10</td></tr>
+  <tr><td>Security flags</td><td>none reported</td><td>0/20</td></tr>
+</table>
+<p>Full memo with per-figure sources: <a href="docs/live-memo-solana-20261206.md">docs/live-memo-solana-20261206.md</a></p>
+
+<h2>Try it</h2>
+<pre>git clone https://github.com/Tiannuryadins/longtail-scout.git
+cd longtail-scout
+python3 -m scout memo --fixture        # offline demo, no key needed
+cp .env.example .env                   # add your CoinGecko API key
+python3 -m scout memo --live --address &lt;solana-token-mint&gt;</pre>
+<p>Full setup, the CoinGecko endpoints used, and how Solana is used are in the <a href="README.md">README</a>. Tests: <code>python3 -m unittest discover -s tests -v</code> (16 tests, offline).</p>
+
+<p>Built for the <strong>Long Tail: AI Agents with Coingecko Data</strong> track (CoinGecko API × Superteam hackathon on Solana), December 2026.</p>
+
+<footer>
+  <p>Data by <a href="https://www.coingecko.com">CoinGecko</a>. Longtail Scout is research assistance, not financial advice. Verify figures against their named sources before acting on them. MIT licensed.</p>
+</footer>
+</body>
+</html>
